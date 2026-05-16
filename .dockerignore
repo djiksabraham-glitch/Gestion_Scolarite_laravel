@@ -1,0 +1,12 @@
+/vendor
+/node_modules
+/.env
+/.git
+/.github
+/storage/*.key
+/tests
+/.dockerignore
+/Dockerfile
+/docker-compose.yml
+/.gitignore
+README.md

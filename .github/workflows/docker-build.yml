@@ -21,17 +21,10 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_TOKEN }}
 
-      - name: Build and push App image
+      - name: Build and push Laravel App
         uses: docker/build-push-action@v5
         with:
           context: .
+          file: Dockerfile
           push: true
-          tags: votre_username/laravel-app:latest
-
-      - name: Build and push Nginx image
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          file: Dockerfile.nginx
-          push: true
-          tags: votre_username/laravel-nginx:latest
+          tags: ${{ secrets.DOCKER_USERNAME }}/laravel-app:latest
